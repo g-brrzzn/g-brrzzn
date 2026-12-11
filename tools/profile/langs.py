@@ -150,6 +150,16 @@ def treemap(L):
             b.append(f'<text x="{x + px:.1f}" y="{y + y1:.1f}" font-size="{fs1}" font-weight="700" fill="{c1}">{esc(label)}</text>')
             if len(pct) * cw2 <= room:
                 b.append(f'<text x="{x + px:.1f}" y="{y + y2:.1f}" font-size="{fs2}" fill="{c2}">{pct}</text>')
+        elif rw >= 24 and rh >= 12:
+            # thin block: one line, name + share side by side, centered vertically
+            room, cw = rw - 9, 9 * .6
+            label, tail = n, f' <tspan font-weight="400" fill="{c2}">{pct}</tspan>'
+            if len(f"{label} {pct}") * cw > room:
+                label = short
+            if len(f"{label} {pct}") * cw > room:
+                label, tail = short[:max(1, int(room / cw))], ""
+            ty = y + 1 + (rh - 2) / 2 + 3.2
+            b.append(f'<text x="{x + 5:.1f}" y="{ty:.1f}" font-size="9" font-weight="700" fill="{c1}">{esc(label)}{tail}</text>')
         if horiz:
             x += rw; w -= rw
         else:
